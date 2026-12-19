@@ -1,14 +1,18 @@
 {
-	"geode": "5.8.2",
+	"geode": "6.1.0",
 	"gd": {
-		"android": "2.2081"
+		"android": "2.2091"
 	},
 	"version": "v1.0.0",
 	"id": "gdmod.showcase-tools",
 	"name": "Showcase Tools",
 	"developer": "TuNombre",
 	"description": "Herramientas para showcases: macro, speedhack, noclip con accuracy, frame stepper, indicador de cheats y Safe Mode.",
-	"tags": ["gameplay", "utility", "cheat"],
+	"tags": [
+		"gameplay",
+		"utility",
+		"cheat"
+	],
 	"settings": {
 		"show-floating-button": {
 			"type": "bool",
@@ -19,9 +23,9 @@
 		"button-size": {
 			"type": "float",
 			"name": "Tamaño del botón",
-			"default": 1.0,
+			"default": 1,
 			"min": 0.5,
-			"max": 2.0
+			"max": 2
 		}
 	}
 }
