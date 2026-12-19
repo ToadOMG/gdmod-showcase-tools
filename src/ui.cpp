@@ -1,6 +1,5 @@
 #include "state.hpp"
 #include "ui.hpp"
-#include <Geode/ui/SceneManager.hpp>
 #include <algorithm>
 #include <cmath>
 
@@ -321,13 +320,23 @@ public:
     void ccTouchCancelled(CCTouch*, CCEvent*) override { m_dragging = false; }
 };
 
+// SceneManager no existe en Geode 6.1.0, así que el botón se mueve a cada escena nueva
+// desde el hook de CCDirector::willSwitchToScene (ver main.cpp).
+static FloatingButton* s_button = nullptr;
+
+void attachFloatingButton(CCScene* scene) {
+    if (!s_button || !scene) return;
+    if (s_button->getParent() == scene) return;
+    if (s_button->getParent()) s_button->removeFromParentAndCleanup(false); // false: conserva el scheduler
+    scene->addChild(s_button, 99999);
+}
+
 void createFloatingButton() {
-    static bool created = false;
-    if (created) return;
-    created = true;
-    if (auto b = FloatingButton::create()) {
-        SceneManager::get()->keepAcrossScenes(b);
-    }
+    if (s_button) return;
+    s_button = FloatingButton::create();
+    if (!s_button) return;
+    s_button->retain();
+    attachFloatingButton(CCDirector::get()->getRunningScene());
 }
 
 } // namespace sc

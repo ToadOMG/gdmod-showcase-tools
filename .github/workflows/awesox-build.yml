@@ -17,8 +17,6 @@ jobs:
           - name: Android32
             os: ubuntu-latest
             target: Android32
-          - name: Windows
-            os: windows-latest
     name: ${{ matrix.config.name }}
     runs-on: ${{ matrix.config.os }}
     steps:

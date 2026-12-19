@@ -4,6 +4,7 @@
 #include <Geode/modify/GJBaseGameLayer.hpp>
 #include <Geode/modify/GJGameLevel.hpp>
 #include <Geode/modify/MenuLayer.hpp>
+#include <Geode/modify/CCDirector.hpp>
 #include <unordered_map>
 
 using namespace geode::prelude;
@@ -236,5 +237,13 @@ class $modify(SCMenuLayer, MenuLayer) {
         if (!MenuLayer::init()) return false;
         sc::createFloatingButton();
         return true;
+    }
+};
+
+// Mantiene el botón flotante en todas las escenas (menú, niveles, etc.).
+class $modify(SCDirector, CCDirector) {
+    void willSwitchToScene(CCScene* newScene) {
+        CCDirector::willSwitchToScene(newScene);
+        sc::attachFloatingButton(newScene);
     }
 };
