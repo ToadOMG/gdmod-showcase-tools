@@ -35,7 +35,7 @@ class $modify(SCBase, GJBaseGameLayer) {
         GJBaseGameLayer::handleButton(down, button, isPlayer1);
     }
 
-    void processCommands(float dt) {
+    void processCommands(float dt, bool isHalfTick, bool isLastTick) {
         auto& s = sc::S();
         if (isMainPlay() && s.playing) {
             int frame = static_cast<int>(m_gameState.m_currentProgress);
@@ -45,7 +45,7 @@ class $modify(SCBase, GJBaseGameLayer) {
                 GJBaseGameLayer::handleButton(a.down, a.button, !a.p2);
             }
         }
-        GJBaseGameLayer::processCommands(dt);
+        GJBaseGameLayer::processCommands(dt, isHalfTick, isLastTick);
     }
 
     void update(float dt) {
@@ -74,8 +74,8 @@ class $modify(SCPlayLayer, PlayLayer) {
         std::unordered_map<CheckpointObject*, int> cpFrames;
     };
 
-    bool init(GJGameLevel* level, bool useReplay, bool dontCreateObjects) {
-        if (!PlayLayer::init(level, useReplay, dontCreateObjects)) return false;
+    bool init(GJGameLevel* level, bool dontCreateObjects) {
+        if (!PlayLayer::init(level, dontCreateObjects)) return false;
 
         auto& s = sc::S();
         s.cheated = false;

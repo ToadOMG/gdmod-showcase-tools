@@ -2,7 +2,6 @@
 #include <Geode/Geode.hpp>
 #include <vector>
 #include <string>
-#include <filesystem>
 
 namespace sc {
 

@@ -84,30 +84,31 @@ static std::string levelKey(GJGameLevel* level) {
     return "local_" + name;
 }
 
-static std::filesystem::path macroPath(GJGameLevel* level) {
-    return Mod::get()->getSaveDir() / "macros" / (levelKey(level) + ".txt");
+// Geode 6 reemplazó std::filesystem por asp::fs: getSaveDir() devuelve asp::fs::Path.
+// Se usan las utilidades de Geode (utils::file) para no depender del tipo de ruta.
+static std::string macroFile(GJGameLevel* level) {
+    return levelKey(level) + ".txt";
 }
 
 bool saveMacro(GJGameLevel* level) {
     auto& s = S();
     if (!level || s.macro.empty()) return false;
-    auto path = macroPath(level);
-    std::error_code ec;
-    std::filesystem::create_directories(path.parent_path(), ec);
-    std::ofstream out(path, std::ios::trunc);
-    if (!out) return false;
+    auto dir = Mod::get()->getSaveDir() / "macros";
+    (void)utils::file::createDirectoryAll(dir);
+    std::ostringstream out;
     out << "v1\n";
     for (auto const& a : s.macro) {
         out << a.frame << ' ' << a.button << ' ' << (a.down ? 1 : 0) << ' ' << (a.p2 ? 1 : 0) << '\n';
     }
-    return true;
+    return utils::file::writeString(dir / macroFile(level), out.str()).isOk();
 }
 
 bool loadMacro(GJGameLevel* level) {
     auto& s = S();
     if (!level) return false;
-    std::ifstream in(macroPath(level));
-    if (!in) return false;
+    auto res = utils::file::readString(Mod::get()->getSaveDir() / "macros" / macroFile(level));
+    if (res.isErr()) return false;
+    std::istringstream in(res.unwrap());
     std::string line;
     std::getline(in, line);
     if (line.rfind("v1", 0) != 0) return false;

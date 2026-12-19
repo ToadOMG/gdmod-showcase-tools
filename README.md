@@ -1,6 +1,6 @@
 # Showcase Tools (Geode, Android)
 
-Mod para Geometry Dash 2.2081 + Geode. Funciones:
+Mod para Geometry Dash 2.2091 + Geode 6. Funciones:
 
 - **Botón flotante** con cara de dificultad Normal (arrastrable; toca para abrir el menú).
 - **Macro**: graba en modo práctica (con checkpoints) y la reproduce en modo normal.
@@ -23,8 +23,7 @@ Antes de compilar, cambia `"developer": "TuNombre"` en `mod.json` (y el `id` si 
 
 ## Aviso
 
-Este código no se pudo compilar en el entorno donde se escribió (sin Geode SDK ni NDK).
-Si el primer build marca errores, lo más probable son nombres de miembros de los bindings
-(`m_gameState.m_currentProgress`, `m_isTestMode`, `m_anticheatSpike`) o la firma de algún hook
-en tu versión del SDK; son correcciones de una línea.
+Escrito contra Geode 6.1 / GD 2.2091. Si el build marca errores, suelen ser firmas de hooks
+o nombres de miembros que cambian entre versiones del SDK (guía: docs.geode-sdk.org/tutorials/migrate-v6).
+Si la macro se desfasa en un nivel, avisa: la inyección de inputs depende de `processCommands`.
 Si la cara del botón no se ve como "Normal", cambia el número en `diffIcon_02_btn_001.png` (src/ui.cpp).

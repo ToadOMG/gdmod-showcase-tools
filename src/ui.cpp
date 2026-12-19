@@ -1,5 +1,6 @@
 #include "state.hpp"
 #include "ui.hpp"
+#include <Geode/ui/SceneManager.hpp>
 #include <algorithm>
 #include <cmath>
 
